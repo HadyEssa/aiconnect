@@ -137,6 +137,25 @@ test('a tool still working when the visitor stopped the answer shows as stopped,
   assert.ok(hostList.includes('data-status="running"'), hostList);
 });
 
+test('a tool named constructor or __proto__ shows its own name when the labels name another tool', () => {
+  for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+    const tools = [{ call: { id: 'c1', name, arguments: {} }, result: null }];
+    const page = renderToStaticMarkup(createElement(parts.PartsProvider, {
+      locale: 'en',
+      children: createElement(parts.ToolActivityList, { tools, labels: { search: 'Searching' } }),
+    }));
+    assert.ok(page.includes(`<code class="aic-tool-name">${name}</code>`), `${name}: ${page}`);
+  }
+  const labelled = renderToStaticMarkup(createElement(parts.PartsProvider, {
+    locale: 'en',
+    children: createElement(parts.ToolActivityList, {
+      tools: [{ call: { id: 'c1', name: 'constructor', arguments: {} }, result: null }],
+      labels: { constructor: 'Building' },
+    }),
+  }));
+  assert.ok(labelled.includes('Building'), labelled);
+});
+
 test('a divider in the answer is drawn as a line, with the caret after it while the answer streams', () => {
   const text = 'Shipping takes 3 days.\n\n---\n\nReturns are free.\n\n* * *';
   const draw = (streaming: boolean) => renderToStaticMarkup(createElement(parts.PartsProvider, {

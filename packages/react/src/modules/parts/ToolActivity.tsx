@@ -68,12 +68,19 @@ export interface ToolActivityListProps {
 // Whether the call shows its approval card in place of its line.
 const showsCard = ({ approval }: Activity): boolean => Boolean(approval && approval.status !== 'approved');
 
+// The plain name the site gave a tool, when it gave one. A tool may be named `constructor` or `__proto__`, and
+// reading the labels by that name alone takes the inherited member of the object for its label, which React
+// refuses to draw or draws as nothing, hiding the tool's own name on its line and on its approval card.
+const labelOf = (labels: Record<string, string> | undefined, name: string): string | undefined => (
+  labels && Object.hasOwn(labels, name) ? labels[name] : undefined
+);
+
 function ApprovalItem({ activity, labels, live, approvalDetails }: Omit<ToolActivityListProps, 'tools'> & {
   activity: Activity;
 }) {
   const { moduleMessages } = useModuleCopy();
   const name = activity.call.name;
-  const label = labels?.[name] ?? activity.approval?.title
+  const label = labelOf(labels, name) ?? activity.approval?.title
     ?? (activity.visible === false ? moduleMessages.approvalAction : name);
   return (
     <li className="aic-approval-item">
@@ -94,7 +101,7 @@ export function ToolActivityList({ tools, labels, live = true, approvalDetails }
         <ApprovalItem key={`${index}:${activity.call.id}`} activity={activity} labels={labels} live={live}
           approvalDetails={approvalDetails} />
       ) : (
-        <ToolRow key={`${index}:${activity.call.id}`} activity={activity} label={labels?.[activity.call.name]}
+        <ToolRow key={`${index}:${activity.call.id}`} activity={activity} label={labelOf(labels, activity.call.name)}
           live={live} />
       )))}
     </ul>

@@ -49,7 +49,7 @@ export class ChatElement extends ModuleElement {
     if (variant === 'inline') {
       return <AiChatInline {...props} />;
     }
-    const Overlay = OVERLAYS[variant];
+    const Overlay = Object.hasOwn(OVERLAYS, variant) ? OVERLAYS[variant] : undefined;
     if (!Overlay) {
       console.error(`<aiconnect-chat> takes the variant inline, panel, popup or page, not ${variant}.`);
       return null;
