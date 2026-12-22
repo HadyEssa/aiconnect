@@ -45,7 +45,7 @@ export class ChatElement extends ModuleElement {
   };
 
   protected module(props: SharedProps) {
-    const variant = this.getAttribute('variant') ?? 'inline';
+    const variant = (this.getAttribute('variant') ?? 'inline').trim().toLowerCase();
     if (variant === 'inline') {
       return <AiChatInline {...props} />;
     }

@@ -8,6 +8,7 @@
 // admin panel or a back office does.
 
 import { AiConnect } from '@tensorpass/aiconnect';
+import { readsOff } from './attributeValue.ts';
 
 let client: AiConnect | null = null;
 
@@ -22,7 +23,7 @@ export function pageClient(element: HTMLElement): AiConnect {
     siteKey: settingOf(element, 'site-key'),
     signInCallback: settingOf(element, 'sign-in-callback'),
     devId: settingOf(element, 'dev-id'),
-    freeAnswers: settingOf(element, 'free-answers') !== 'false',
+    freeAnswers: !readsOff(settingOf(element, 'free-answers'), `<${element.localName}> free-answers`),
   });
   return client;
 }

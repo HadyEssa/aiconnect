@@ -11,6 +11,7 @@
 import type { ApprovalMode, ApprovalSetting, GuardPolicy, ToolSource } from '@tensorpass/aiconnect';
 import type { AttachmentPolicy } from '@tensorpass/aiconnect/attachments';
 import { builtInModuleMessages } from '@tensorpass/aiconnect-react';
+import { readsOff } from './attributeValue.ts';
 import { spokenLanguage } from './languageTag.ts';
 import type { ReactNode } from 'react';
 import type { AiModuleProps, Locale, ModuleCredit } from '@tensorpass/aiconnect-react';
@@ -121,17 +122,10 @@ function creditOf(element: HTMLElement): ModuleCredit | undefined {
   return element.getAttribute('credit')?.trim() === '' ? true : jsonAttribute(element, 'credit', isCreditLink);
 }
 
-// `tool-images` is on unless it reads `false`. Any other value is reported in the console and leaves it on.
+// `tool-images` is on unless it reads `false`, in any case a page's templating writes it. Any other value is
+// reported in the console and leaves it on.
 function toolImagesOf(element: HTMLElement): boolean | undefined {
-  const raw = element.getAttribute('tool-images');
-  if (raw === null || raw === '' || raw === 'true') {
-    return undefined;
-  }
-  if (raw === 'false') {
-    return false;
-  }
-  console.error(`<${element.localName}> reads tool-images="false" or "true", not ${JSON.stringify(raw)}.`);
-  return undefined;
+  return readsOff(element.getAttribute('tool-images'), `<${element.localName}> tool-images`) ? false : undefined;
 }
 
 const APPROVAL_MODES: readonly ApprovalMode[] = ['ask', 'auto', 'trust'];

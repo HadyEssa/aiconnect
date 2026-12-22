@@ -49,6 +49,8 @@ test('tool-images="false" keeps the tools\' images from the model, and any other
   const toolImagesOf = (value?: string) => moduleProps(fakeElement(value === undefined ? {} : { 'tool-images': value }))
     .toolImages;
   assert.equal(toolImagesOf('false'), false);
+  assert.equal(toolImagesOf('False'), false);
+  assert.equal(toolImagesOf(' FALSE '), false);
   assert.equal(toolImagesOf(), undefined);
   assert.equal(toolImagesOf('true'), undefined);
   assert.equal(toolImagesOf('no'), undefined);

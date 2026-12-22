@@ -89,7 +89,7 @@ function prepare(element: HTMLElement): void {
     console.error(`<${element.localName}> needs data-elements-src, the address of the Web Components script.`);
     return;
   }
-  const variant = element.getAttribute('variant') ?? 'inline';
+  const variant = (element.getAttribute('variant') ?? 'inline').trim().toLowerCase();
   if (element.localName === 'aiconnect-chat' && OVERLAYS.has(variant)) {
     prepareOverlay(element, src, variant);
   } else {
