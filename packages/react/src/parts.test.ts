@@ -87,17 +87,24 @@ test('AiConnectProvider gives the parts the same words, so the modules draw them
   assert.ok(page.includes(builtInModuleMessages.he.thinking), page);
 });
 
-test('both providers draw a code they do not ship in English, where they threw on its reading direction', (t) => {
+test('both providers draw a regional tag in its language, and a code they do not ship in English', (t) => {
   const error = t.mock.method(console, 'error', () => undefined);
   const client = { state: { status: 'checking' }, subscribe: () => NO_ACTION } as unknown as AiConnect;
-  for (const code of ['ar-EG', 'he-IL', 'zh-TW', 'xx']) {
+  const tags = { 'ar-EG': 'ar', 'he-IL': 'he', 'zh-TW': 'zh' } as const;
+  for (const [code, language] of Object.entries(tags)) {
     const locale = code as Locale;
-    assert.match(hostPage({ locale }), /^<div class="aic-module aic-parts" dir="ltr">.*aria-label="Send"/, code);
+    const { dir, send } = builtInModuleMessages[language];
+    assert.match(hostPage({ locale }), new RegExp(`^<div class="aic-module aic-parts" dir="${dir}">`), code);
     const provider = createElement(AiConnectProvider, { client, locale, children: conversation(false) });
     const page = renderToStaticMarkup(provider);
-    assert.ok(page.includes('aria-label="Send"'), page);
+    assert.ok(page.includes(`aria-label="${send}"`), page);
   }
-  assert.equal(error.mock.callCount(), 8);
+  assert.equal(error.mock.callCount(), 0);
+  const locale = 'xx' as Locale;
+  assert.match(hostPage({ locale }), /^<div class="aic-module aic-parts" dir="ltr">.*aria-label="Send"/);
+  const provider = createElement(AiConnectProvider, { client, locale, children: conversation(false) });
+  assert.ok(renderToStaticMarkup(provider).includes('aria-label="Send"'));
+  assert.equal(error.mock.callCount(), 2);
 });
 
 test('a list takes the direction of the text above it, so its numbers stay in one column', () => {
