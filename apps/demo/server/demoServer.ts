@@ -1,8 +1,9 @@
 // What the demo's dev and preview servers add to Vite: the bookshop's MCP server at /api/mcp, the MCP server of the
 // shop's refund and deletion at /api/shop-actions with the routes of their second factor and second person under
-// /api/approval (approval/approvalRoutes.ts), and the one script build of @tensorpass/aiconnect-elements at
-// /aiconnect-elements.js, which the plain HTML page public/elements.html loads with a script tag, as a WordPress page
-// would, with the pdf.js and dictation worklet scripts it loads from beside itself.
+// /api/approval (approval/approvalRoutes.ts), and the script builds of @tensorpass/aiconnect-elements: the one
+// script at /aiconnect-elements.js, which the plain HTML page public/elements.html loads with a script tag, as a
+// WordPress page would, with the pdf.js and dictation worklet scripts it loads from beside itself, and the loader
+// at /aiconnect-loader.js, which draws each chat's button and loads that script when the visitor reaches for it.
 
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -10,7 +11,9 @@ import type { Connect, Plugin } from 'vite';
 import { serveApproval, serveShopActions } from './approval/approvalRoutes.ts';
 import { handleMcp } from './bookMcpServer.ts';
 
-const ELEMENTS_SCRIPTS = new Set(['/aiconnect-elements.js', '/aiconnect-pdf.js', '/aiconnect-pcm-worklet.js']);
+const ELEMENTS_SCRIPTS = new Set([
+  '/aiconnect-elements.js', '/aiconnect-loader.js', '/aiconnect-pdf.js', '/aiconnect-pcm-worklet.js',
+]);
 const require = createRequire(import.meta.url);
 
 // Read on each request, so a fresh `npm run build -w @tensorpass/aiconnect-elements` shows on reload.
