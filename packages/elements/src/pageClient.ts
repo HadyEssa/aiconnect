@@ -12,10 +12,11 @@ import { readsOff } from './attributeValue.ts';
 
 let client: AiConnect | null = null;
 
-// The element's attribute, or else the data attribute of the same name on a script tag of the page.
+// The element's attribute, or else the data attribute of the same name on a script tag of the page. A blank
+// value, as templating writes for a setting it leaves out, counts as no value and falls back like an empty one.
 function settingOf(element: HTMLElement, attribute: string): string | undefined {
   const fromScript = document.querySelector(`script[data-${attribute}]`)?.getAttribute(`data-${attribute}`);
-  return element.getAttribute(attribute) || fromScript || undefined;
+  return element.getAttribute(attribute)?.trim() || fromScript?.trim() || undefined;
 }
 
 export function pageClient(element: HTMLElement): AiConnect {
