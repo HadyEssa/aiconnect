@@ -6,12 +6,12 @@
   display: block;
 }
 
-:host([variant='panel']),
-:host([variant='page']) {
+:host([variant='panel' i]),
+:host([variant='page' i]) {
   display: inline-block;
 }
 
-:host([variant='popup']) {
+:host([variant='popup' i]) {
   display: contents;
 }
 
