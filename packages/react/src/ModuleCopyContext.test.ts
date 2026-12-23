@@ -29,6 +29,14 @@ test('a regional tag gives the copy of its language, as the Web Components read 
   assert.equal(error.mock.callCount(), 0);
 });
 
+test('a null locale from JavaScript gives English and one console error, where it threw', (t) => {
+  const error = t.mock.method(console, 'error', () => undefined);
+  const copy = moduleCopyOf(null as unknown as Locale);
+  assert.equal(copy.locale, 'en');
+  assert.deepEqual(copy.moduleMessages, builtInModuleMessages.en);
+  assert.equal(error.mock.callCount(), 1);
+});
+
 test('a code the modules do not ship gives English and a console error that names the codes', (t) => {
   const error = t.mock.method(console, 'error', () => undefined);
   const codes = ['xx', '', '__proto__', 'constructor'];

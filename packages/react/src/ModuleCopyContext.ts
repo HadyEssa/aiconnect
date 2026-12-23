@@ -22,7 +22,7 @@ export const ModuleCopyContext = createContext<ModuleCopy | null>(null);
 // its right to left layout. A code whose language the modules do not ship gets English and a console error
 // that names the codes.
 function shippedLocale(locale: string): Locale {
-  const language = locale.trim().split(/[-_]/, 1)[0].toLowerCase();
+  const language = String(locale).trim().split(/[-_]/, 1)[0].toLowerCase();
   if (Object.hasOwn(builtInModuleMessages, language)) {
     return language as Locale;
   }
